@@ -16,7 +16,7 @@ import {
   Select,
   Spinner,
   Textarea,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function InterviewsPageClient() {
   const { options, loading: appsLoading } = useApplications();

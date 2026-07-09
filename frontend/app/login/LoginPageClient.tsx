@@ -12,7 +12,7 @@ import {
   Input,
   PageHeader,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function LoginPageClient() {
   const router = useRouter();

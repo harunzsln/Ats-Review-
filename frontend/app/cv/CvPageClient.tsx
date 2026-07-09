@@ -14,7 +14,7 @@ import {
   EmptyState,
   PageHeader,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function CvPageClient() {
   const { toast } = useToast();

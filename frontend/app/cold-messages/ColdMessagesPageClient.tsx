@@ -15,7 +15,7 @@ import {
   PageHeader,
   Select,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function ColdMessagesPageClient() {
   const { options, loading: appsLoading } = useApplications();

@@ -12,7 +12,7 @@ import {
   EmptyState,
   PageHeader,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 
 interface CvVersion {
   id: string;
@@ -84,8 +84,8 @@ export default function VersionsPageClient() {
 
       {error && <Alert tone="error">{error}</Alert>}
 
-      <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
-        <aside className="space-y-2">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,18rem)_1fr]">
+        <aside className="min-w-0 space-y-2">
           {versions.length === 0 && (
             <EmptyState
               title="Henüz versiyon yok"

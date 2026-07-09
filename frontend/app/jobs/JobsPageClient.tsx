@@ -19,7 +19,7 @@ import {
   Select,
   Spinner,
   Textarea,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function JobsPageClient() {
   const router = useRouter();
@@ -234,7 +234,7 @@ function JobRow({
   return (
     <Card>
       <CardBody className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="font-medium text-slate-900 dark:text-slate-100">
               {posting.position_title ?? "İsimsiz pozisyon"}
@@ -243,7 +243,7 @@ function JobRow({
               {posting.company_name ?? "Bilinmeyen şirket"}
             </p>
           </div>
-          <div className="flex shrink-0 gap-2">
+          <div className="flex flex-wrap gap-2">
             <LinkButton href={`/jobs/${posting.id}/score`} size="sm" variant="primary">
               ATS Skoru
             </LinkButton>

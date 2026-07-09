@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -8,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { Button } from "@/components/ui/button";
 
 type Theme = "light" | "dark";
 
@@ -62,13 +64,19 @@ export function useTheme() {
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, toggle } = useTheme();
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon-sm"
       onClick={toggle}
       aria-label={theme === "dark" ? "Açık moda geç" : "Koyu moda geç"}
       title={theme === "dark" ? "Açık mod" : "Koyu mod"}
-      className={`rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${className}`}
+      className={className}
     >
-      {theme === "dark" ? "☀️" : "🌙"}
-    </button>
+      {theme === "dark" ? (
+        <Sun className="size-4" />
+      ) : (
+        <Moon className="size-4" />
+      )}
+    </Button>
   );
 }

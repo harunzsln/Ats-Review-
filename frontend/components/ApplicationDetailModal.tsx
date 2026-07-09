@@ -19,7 +19,7 @@ import {
   Select,
   Spinner,
   Textarea,
-} from "@/components/ui";
+} from "@/components/kit";
 
 const STATUS_TONE: Record<ApplicationStatus, "slate" | "blue" | "amber" | "emerald" | "red"> = {
   to_review: "slate",

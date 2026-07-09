@@ -12,7 +12,7 @@ import {
   CardBody,
   PageHeader,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function AccountPageClient() {
   const router = useRouter();

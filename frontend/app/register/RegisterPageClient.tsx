@@ -18,7 +18,7 @@ import {
   Input,
   PageHeader,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 
 export default function RegisterPageClient() {
   const router = useRouter();
@@ -72,7 +72,7 @@ export default function RegisterPageClient() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
+    <div className="grid min-w-0 gap-8 lg:grid-cols-2">
       <Card>
         <CardBody>
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">

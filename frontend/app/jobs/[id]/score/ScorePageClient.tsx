@@ -16,7 +16,7 @@ import {
   PageHeader,
   Select,
   Spinner,
-} from "@/components/ui";
+} from "@/components/kit";
 import {
   FormatIssues,
   KeywordLists,
@@ -179,7 +179,7 @@ export default function ScorePageClient({
 
       {score && (
         <>
-          <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
+          <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,280px)_1fr]">
             <Card>
               <CardBody className="flex flex-col items-center gap-3 text-center">
                 <ScoreGauge score={score.overall_score} bandKey={score.band.key} />
@@ -237,7 +237,7 @@ export default function ScorePageClient({
 
             <Card>
               <CardBody className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-semibold text-slate-900 dark:text-slate-100">
                     İyileştirme Önerileri
                   </h2>

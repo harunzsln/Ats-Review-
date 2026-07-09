@@ -10,7 +10,7 @@ import {
   DISCLOSURE_VERSION,
 } from "@/lib/kvkk";
 import type { Profile } from "@/lib/types";
-import { Alert, Button, Card, CardBody, Spinner } from "@/components/ui";
+import { Alert, Button, Card, CardBody, Spinner } from "@/components/kit";
 
 const PUBLIC_PATHS = new Set(["/login", "/register"]);
 

@@ -19,8 +19,8 @@ export default function HomePage() {
     <div className="space-y-20 pb-10">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-700 via-brand to-brand-600 p-8 text-white shadow-lift dark:border-slate-800 sm:p-12">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <div>
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-blue-50">
               KVKK uyumlu · Yapay zekâ destekli kariyer platformu
             </span>
@@ -53,9 +53,9 @@ export default function HomePage() {
           </div>
 
           {/* Signature score visual */}
-          <div className="flex justify-center">
-            <div className="rounded-2xl bg-white/10 p-6 backdrop-blur">
-              <ScoreGauge score={82} bandKey="good" size={220} />
+          <div className="flex min-w-0 justify-center">
+            <div className="max-w-full rounded-2xl bg-white/10 p-4 backdrop-blur sm:p-6">
+              <ScoreGauge score={82} bandKey="good" size={200} />
               <p className="mt-3 text-center text-sm text-blue-50">
                 Deterministik ATS skoru
               </p>

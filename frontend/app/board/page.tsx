@@ -1,6 +1,6 @@
 import { AuthGuard } from "@/components/AuthGuard";
 import { KanbanBoard } from "@/components/KanbanBoard";
-import { PageHeader } from "@/components/ui";
+import { PageHeader } from "@/components/kit";
 
 export const dynamic = "force-dynamic";
 

@@ -28,9 +28,13 @@ export async function apiFetch<T>(
   let res: Response;
   try {
     res = await fetch(`${API_BASE}${path}`, { ...options, headers });
-  } catch {
+  } catch (err) {
+    const hint =
+      err instanceof TypeError
+        ? " Ağ/CORS hatası veya backend kapalı olabilir."
+        : "";
     throw new Error(
-      `Backend'e bağlanılamadı (${API_BASE}). Sunucunun çalıştığından emin olun.`,
+      `Backend'e bağlanılamadı (${API_BASE}). Sunucunun çalıştığından emin olun.${hint}`,
     );
   }
   if (!res.ok) {

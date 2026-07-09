@@ -23,7 +23,7 @@ import {
 import { KanbanColumn } from "./KanbanColumn";
 import { ApplicationCard } from "./ApplicationCard";
 import { ApplicationDetailModal } from "./ApplicationDetailModal";
-import { Alert } from "@/components/ui";
+import { Alert } from "@/components/kit";
 
 export function KanbanBoard() {
   const { toast } = useToast();
