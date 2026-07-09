@@ -59,8 +59,18 @@ def _decode_token(token: str, settings: Settings) -> dict:
         )
 
     if alg in ("ES256", "RS256"):
-        jwks_url = f"{settings.supabase_url}/auth/v1/.well-known/jwks.json"
-        signing_key = _jwk_client(jwks_url).get_signing_key_from_jwt(token)
+        jwks_url = f"{settings.supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
+        try:
+            signing_key = _jwk_client(jwks_url).get_signing_key_from_jwt(token)
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=(
+                    f"Cannot reach Supabase JWKS at {jwks_url}. "
+                    "Check SUPABASE_URL in backend/.env matches your cloud project "
+                    f"(not localhost). Error: {exc}"
+                ),
+            ) from exc
         return jwt.decode(token, signing_key.key, algorithms=[alg], **common)
 
     raise HTTPException(
